@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ricardo — Desenvolvedor Web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fraunces:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+<style>
+:root{
+  /* DARK PALETTE */
+  --bg:       #0f1117;
+  --bg2:      #151820;
+  --bg3:      #1c2030;
+  --card:     #1e2235;
+  --card2:    #242840;
+  --border:   rgba(255,255,255,.07);
+  --border2:  rgba(255,255,255,.12);
+
+  /* ACCENTS */
+  --pur:      #7c5cfc;
+  --pur2:     #a385ff;
+  --pur-g:    linear-gradient(135deg,#7c5cfc,#a385ff);
+  --teal:     #00c9a7;
+  --teal2:    #00f5cc;
+  --teal-g:   linear-gradient(135deg,#00c9a7,#00f5cc);
+  --coral:    #ff6b6b;
+  --coral2:   #ff9f9f;
+  --gold:     #ffd166;
+  --gold2:    #ffe9a0;
+  --blue:     #4ea8de;
+  --pink:     #f06292;
+
+  /* TEXT */
+  --t1: #f0f2f8;
+  --t2: #b8bdd0;
+  --t3: #7a80a0;
+
+  --sh:   0 4px 24px rgba(0,0,0,.35);
+  --sh-l: 0 16px 56px rgba(0,0,0,.5);
+  --r:    16px;
+  --rs:   10px;
+
+  --ff: 'Inter', sans-serif;
+  --fd: 'Fraunces', serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t1);font-family:var(--ff);overflow-x:hidden;cursor:none;font-size:16px;line-height:1.6}
+
+/* ── CURSOR ── */
+#cur{width:10px;height:10px;background:var(--pur);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .15s,height .15s,background .2s}
+#cur-r{width:34px;height:34px;border:1.5px solid var(--pur);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .3s;opacity:.4}
+body.hov #cur{width:18px;height:18px;background:var(--teal)}
+body.hov #cur-r{width:48px;height:48px;border-color:var(--teal);opacity:.65}
+
+/* ── PROGRESS ── */
+#prog{position:fixed;top:0;left:0;height:2px;z-index:9997;width:0;background:linear-gradient(90deg,var(--pur),var(--teal),var(--coral))}
+
+/* ── BACK TOP ── */
+#bt{position:fixed;bottom:28px;right:28px;width:46px;height:46px;background:var(--pur-g);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.9rem;text-decoration:none;opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s;z-index:998;cursor:none;box-shadow:0 6px 20px rgba(124,92,252,.4)}
+#bt.show{opacity:1;transform:translateY(0)}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:990;padding:18px 0;transition:all .4s}
+nav.sc{background:rgba(15,17,23,.92);backdrop-filter:blur(24px);padding:12px 0;border-bottom:1px solid var(--border)}
+.ni{max-width:1200px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--fd);font-size:1.45rem;font-weight:900;text-decoration:none;background:var(--pur-g);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nl{display:flex;align-items:center;gap:30px}
+.nl a{color:var(--t3);font-size:.85rem;font-weight:600;text-decoration:none;transition:color .2s;letter-spacing:.2px}
+.nl a:hover{color:var(--t1)}
+.ncta{background:var(--pur-g);color:#fff;font-size:.82rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:10px 22px;border-radius:100px;text-decoration:none;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 16px rgba(124,92,252,.4)}
+.ncta:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,92,252,.55);color:#fff}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:none;padding:4px}
+.hbg span{display:block;width:22px;height:2px;background:var(--t1);border-radius:2px}
+.mm{display:none;position:fixed;inset:0;background:var(--bg);z-index:989;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.mm.op{display:flex}
+.mm a{font-family:var(--fd);font-size:2.2rem;font-weight:900;text-decoration:none;color:var(--t1);transition:color .2s}
+.mm a:hover{color:var(--pur2)}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden;background:var(--bg)}
+.hmesh{position:absolute;inset:0;pointer-events:none}
+.mc{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35}
+.m1{width:550px;height:550px;background:radial-gradient(circle,rgba(124,92,252,.4),transparent 70%);top:-120px;right:-80px}
+.m2{width:420px;height:420px;background:radial-gradient(circle,rgba(0,201,167,.25),transparent 70%);bottom:-80px;left:-60px}
+.m3{width:320px;height:320px;background:radial-gradient(circle,rgba(255,107,107,.2),transparent 70%);top:40%;left:38%}
+.hgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 70% 60% at 50% 50%,black,transparent)}
+.hi{max-width:1200px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative;z-index:1}
+.hey{display:inline-flex;align-items:center;gap:8px;background:rgba(124,92,252,.12);border:1px solid rgba(124,92,252,.3);color:var(--pur2);font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:7px 15px;border-radius:100px;margin-bottom:22px}
+.hey::before{content:'';width:6px;height:6px;background:var(--teal);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hh1{font-family:var(--fd);font-size:clamp(2.8rem,5.2vw,4.8rem);font-weight:900;line-height:1.05;letter-spacing:-2px;color:var(--t1);margin-bottom:20px}
+.hh1 .g1{background:var(--pur-g);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hh1 .g2{background:var(--teal-g);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hp{font-size:1.05rem;color:var(--t2);line-height:1.75;margin-bottom:34px;font-weight:400;max-width:480px}
+.hp strong{color:var(--pur2);font-weight:600}
+.hbts{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:48px}
+.bso{background:var(--pur-g);color:#fff;font-weight:700;font-size:.9rem;padding:14px 28px;border-radius:100px;text-decoration:none;transition:transform .2s,box-shadow .2s;display:inline-flex;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(124,92,252,.45)}
+.bso:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(124,92,252,.6);color:#fff}
+.bou{background:transparent;color:var(--t1);font-weight:600;font-size:.9rem;padding:14px 28px;border-radius:100px;border:1.5px solid var(--border2);text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.bou:hover{border-color:var(--pur2);color:var(--pur2)}
+.hmet{display:flex;gap:36px;padding-top:32px;border-top:1px solid var(--border)}
+.mv{font-family:var(--fd);font-size:2.4rem;font-weight:900;line-height:1;background:var(--pur-g);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ml{font-size:.75rem;color:var(--t3);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+
+/* HERO CARD */
+.hvis{position:relative;display:flex;align-items:center;justify-content:center}
+.hcm{width:100%;max-width:420px;background:var(--card);border-radius:22px;box-shadow:var(--sh-l);overflow:hidden;border:1px solid var(--border2)}
+.hch{background:linear-gradient(135deg,var(--pur) 0%,#9b4dff 50%,var(--coral) 100%);padding:28px;position:relative;overflow:hidden}
+.hch::before{content:'';position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.07);top:-60px;right:-40px}
+.hch::after{content:'';position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.05);bottom:-30px;left:20px}
+.hcav{width:62px;height:62px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#fff;margin-bottom:12px;border:2px solid rgba(255,255,255,.35);position:relative;z-index:1}
+.hcn{font-family:var(--fd);font-size:1.3rem;font-weight:900;color:#fff;position:relative;z-index:1}
+.hcr{font-size:.8rem;color:rgba(255,255,255,.8);font-weight:500;margin-top:3px;position:relative;z-index:1}
+.hcs{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:100px;margin-top:10px;position:relative;z-index:1}
+.hcs::before{content:'';width:6px;height:6px;background:#7dffc4;border-radius:50%;animation:blink 1.5s infinite}
+.hcb{padding:22px;background:var(--card)}
+.skl{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.skn{font-size:.8rem;font-weight:600;color:var(--t2);min-width:96px}
+.skb{flex:1;height:6px;background:var(--bg3);border-radius:100px;margin:0 12px;overflow:hidden}
+.skf{height:100%;border-radius:100px;width:0;transition:width 1.3s cubic-bezier(.4,0,.2,1)}
+.f1{background:var(--pur-g)}
+.f2{background:linear-gradient(90deg,var(--coral),var(--gold))}
+.f3{background:var(--teal-g)}
+.f4{background:linear-gradient(90deg,var(--pink),var(--pur2))}
+.skp{font-size:.73rem;font-weight:700;color:var(--pur2);min-width:32px;text-align:right}
+.hcf{padding:16px 22px;background:var(--bg3);border-top:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap}
+.htg{background:var(--card2);border:1px solid var(--border2);border-radius:100px;font-size:.68rem;font-weight:700;color:var(--pur2);padding:4px 11px}
+
+/* FLOATING CARDS */
+.fc{position:absolute;background:var(--card2);border-radius:13px;box-shadow:var(--sh);padding:10px 14px;display:flex;align-items:center;gap:10px;animation:fly 4s ease-in-out infinite;border:1px solid var(--border2);white-space:nowrap}
+.fc1{top:-16px;left:-42px;animation-delay:0s}
+.fc2{bottom:18px;right:-38px;animation-delay:2.2s}
+.fc3{top:42%;left:-54px;animation-delay:1.1s}
+@keyframes fly{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.fci{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.82rem;flex-shrink:0}
+.fcl{font-size:.73rem;font-weight:700;color:var(--t1)}
+.fcs{font-size:.66rem;color:var(--t3)}
+
+/* ── MARQUEE ── */
+.mqs{padding:20px 0;overflow:hidden;position:relative;background:linear-gradient(90deg,var(--pur),#9b4dff,var(--coral),var(--gold),var(--teal),var(--pur));background-size:300% 100%;animation:gsh 8s linear infinite}
+@keyframes gsh{0%{background-position:0%}100%{background-position:300%}}
+.mqt{display:flex;animation:mq 24s linear infinite;width:max-content}
+.mqt:hover{animation-play-state:paused}
+.mqi{display:flex;align-items:center;gap:14px;padding:0 28px;color:rgba(255,255,255,.85);font-size:.77rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;white-space:nowrap}
+.mqi i{color:rgba(255,255,255,.35);font-size:.5rem}
+@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── SHARED ── */
+.c{max-width:1200px;margin:0 auto;padding:0 32px}
+.ey{font-size:.7rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;display:inline-block;padding:5px 13px;border-radius:100px;margin-bottom:14px}
+.ey-p{background:rgba(124,92,252,.15);color:var(--pur2);border:1px solid rgba(124,92,252,.2)}
+.ey-t{background:rgba(0,201,167,.12);color:var(--teal);border:1px solid rgba(0,201,167,.2)}
+.ey-c{background:rgba(255,107,107,.12);color:var(--coral);border:1px solid rgba(255,107,107,.2)}
+.ey-g{background:rgba(255,209,102,.12);color:var(--gold);border:1px solid rgba(255,209,102,.2)}
+.ey-b{background:rgba(78,168,222,.12);color:var(--blue);border:1px solid rgba(78,168,222,.2)}
+.h2{font-family:var(--fd);font-size:clamp(2rem,3.8vw,2.9rem);font-weight:900;letter-spacing:-1.5px;color:var(--t1);line-height:1.1}
+.sub{color:var(--t3);font-size:.97rem;line-height:1.75;margin-top:12px;max-width:520px}
+.dv{height:1px;background:var(--border)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .65s,transform .65s}
+.rv.in{opacity:1;transform:none}
+.rvl{opacity:0;transform:translateX(-26px);transition:opacity .65s,transform .65s}
+.rvl.in{opacity:1;transform:none}
+.rvr{opacity:0;transform:translateX(26px);transition:opacity .65s,transform .65s}
+.rvr.in{opacity:1;transform:none}
+
+/* ── SERVICES ── */
+#servicos{padding:96px 0;background:var(--bg2)}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
+.sc2{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:32px 26px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s;cursor:default}
+.sc2:hover{transform:translateY(-6px);box-shadow:var(--sh-l)}
+.sc2:nth-child(2){background:linear-gradient(135deg,#1a1040,#2d1b5e);border-color:rgba(124,92,252,.3)}
+.sc2:nth-child(2):hover{border-color:rgba(124,92,252,.6)}
+.sc2:nth-child(5){background:linear-gradient(135deg,#001e1a,#003d35);border-color:rgba(0,201,167,.25)}
+.sc2:nth-child(5):hover{border-color:rgba(0,201,167,.5)}
+.sc2:nth-child(1):hover{border-color:rgba(124,92,252,.4)}
+.sc2:nth-child(3):hover{border-color:rgba(0,201,167,.3)}
+.sc2:nth-child(4):hover{border-color:rgba(255,107,107,.3)}
+.sc2:nth-child(6):hover{border-color:rgba(255,209,102,.3)}
+.sn2{position:absolute;top:12px;right:16px;font-family:var(--fd);font-size:4rem;font-weight:900;color:rgba(255,255,255,.04);line-height:1}
+.sico{width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:18px}
+.si1{background:rgba(124,92,252,.15);color:var(--pur2)}
+.si2{background:rgba(255,255,255,.12);color:#fff}
+.si3{background:rgba(0,201,167,.12);color:var(--teal)}
+.si4{background:rgba(255,107,107,.12);color:var(--coral)}
+.si5{background:rgba(255,255,255,.12);color:#fff}
+.si6{background:rgba(255,209,102,.12);color:var(--gold)}
+.st{font-size:1.05rem;font-weight:700;color:var(--t1);margin-bottom:9px}
+.sd{font-size:.9rem;color:var(--t3);line-height:1.7;margin-bottom:18px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:.67rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:var(--bg3);color:var(--t3);border:1px solid var(--border)}
+.sc2:nth-child(2) .pill,.sc2:nth-child(5) .pill{background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);border-color:rgba(255,255,255,.1)}
+.sc2:nth-child(2) .st,.sc2:nth-child(5) .st{color:#fff}
+.sc2:nth-child(2) .sd,.sc2:nth-child(5) .sd{color:rgba(255,255,255,.65)}
+
+/* ── PROCESS ── */
+#processo{padding:96px 0;background:var(--bg)}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;margin-top:56px}
+.pss{display:flex;flex-direction:column}
+.psi{display:flex;gap:18px;padding:22px 0;border-bottom:1px solid var(--border);transition:all .25s}
+.psi:last-child{border:none}
+.psi:hover .psn{background:var(--pur-g);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(124,92,252,.4)}
+.psn{width:42px;height:42px;flex-shrink:0;background:var(--card2);border:1px solid var(--border2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800;color:var(--pur2);transition:all .3s;margin-top:2px}
+.pst{font-weight:700;font-size:1rem;color:var(--t1);margin-bottom:4px}
+.psd{font-size:.88rem;color:var(--t3);line-height:1.65}
+.pvc{background:var(--card);border-radius:20px;padding:28px;box-shadow:var(--sh-l);border:1px solid var(--border2);position:relative}
+.pvbg{position:absolute;top:-13px;right:-13px;background:linear-gradient(135deg,var(--coral),var(--gold));color:#fff;border-radius:100px;padding:6px 15px;font-size:.7rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;box-shadow:0 4px 14px rgba(255,107,107,.4)}
+.pvh{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.pvav{width:42px;height:42px;border-radius:50%;background:var(--pur-g);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1rem}
+.pvn{font-weight:700;font-size:.95rem;color:var(--t1)}
+.pvd{font-size:.73rem;color:var(--t3)}
+.pvm{background:var(--bg3);border-radius:0 14px 14px 14px;padding:12px 14px;font-size:.87rem;color:var(--t2);line-height:1.6;margin-bottom:9px}
+.pvme{background:var(--pur-g);border-radius:14px 0 14px 14px;padding:12px 14px;font-size:.87rem;color:#fff;line-height:1.6;margin-bottom:9px;text-align:right}
+.pva{margin-top:16px;background:var(--teal-g);color:var(--bg);padding:11px 16px;border-radius:100px;font-size:.8rem;font-weight:800;text-align:center}
+
+/* ── PROJECTS ── */
+#projetos{padding:96px 0;background:var(--bg2)}
+.sw{overflow:hidden;margin-top:46px}
+.st2{display:flex;gap:24px;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.sl{flex:0 0 calc((100% - 48px)/3);background:var(--card);border-radius:var(--r);overflow:hidden;transition:transform .3s,box-shadow .3s;border:1px solid var(--border)}
+.sl:hover{transform:translateY(-7px);box-shadow:var(--sh-l);border-color:var(--border2)}
+.slt{height:200px;position:relative;display:flex;align-items:center;justify-content:center}
+.tc{background:linear-gradient(135deg,#001e1a,#004d3d)}
+.te{background:linear-gradient(135deg,#1a1000,#4d3200)}
+.tg{background:linear-gradient(135deg,#100a2e,#2a1a60)}
+.tl2{background:linear-gradient(135deg,#2e0a00,#6b1f00)}
+.ta{background:linear-gradient(135deg,#001a10,#004d30)}
+.ts{background:linear-gradient(135deg,#1a0020,#4d0060)}
+.cw{width:78%;height:128px;background:rgba(255,255,255,.06);border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+.cb{height:22px;background:rgba(255,255,255,.05);display:flex;align-items:center;padding:0 8px;gap:4px;border-bottom:1px solid rgba(255,255,255,.07)}
+.cd{width:6px;height:6px;border-radius:50%}
+.cd.r{background:#ff5f57}.cd.y{background:#ffbd2e}.cd.g{background:#28c840}
+.cc{padding:9px;display:flex;flex-direction:column;gap:5px}
+.cl{height:6px;border-radius:100px;background:rgba(255,255,255,.1)}
+.nb{position:absolute;top:13px;left:13px;background:rgba(0,0,0,.5);backdrop-filter:blur(10px);border-radius:100px;padding:4px 11px;font-size:.67rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.15)}
+.slb{padding:22px}
+.sln{font-size:.67rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--pur2);margin-bottom:6px}
+.slt2{font-size:1.02rem;font-weight:700;color:var(--t1);margin-bottom:7px}
+.sld{font-size:.85rem;color:var(--t3);line-height:1.65;margin-bottom:14px}
+.slst{display:flex;flex-wrap:wrap;gap:5px}
+.stk{font-size:.67rem;font-weight:700;padding:3px 9px;border-radius:100px;background:rgba(124,92,252,.12);color:var(--pur2);border:1px solid rgba(124,92,252,.2)}
+.sc3{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:30px}
+.scb{width:44px;height:44px;border-radius:50%;background:var(--card2);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;cursor:none;color:var(--t2);font-size:.85rem;transition:all .2s}
+.scb:hover{background:var(--pur-g);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(124,92,252,.4)}
+.scd{display:flex;gap:8px;align-items:center}
+.sdot{width:7px;height:7px;border-radius:50%;background:var(--border2);cursor:none;transition:all .25s}
+.sdot.ac{background:var(--pur2);width:24px;border-radius:100px}
+
+/* ── STACK ── */
+#stack{padding:96px 0;background:linear-gradient(135deg,#0d0d1a 0%,#130d24 50%,#0d1a18 100%)}
+.sti{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.tg2{display:grid;grid-template-columns:repeat(6,1fr);gap:11px}
+.tc2{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--rs);padding:20px 10px;text-align:center;transition:transform .25s,background .25s,border-color .25s}
+.tc2:hover{transform:translateY(-4px);background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18)}
+.tc2 i{font-size:1.85rem;display:block;margin-bottom:7px}
+.tc2 span{font-size:.7rem;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.5px}
+
+/* ── ABOUT ── */
+#sobre{padding:96px 0;background:var(--bg2)}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.apw{position:relative;display:flex;justify-content:center}
+.apf{width:100%;max-width:340px;aspect-ratio:3/4;border-radius:22px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(150deg,#1a1040,var(--pur),#9b4dff,var(--coral))}
+.apf::before{content:'';position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.06);top:-50px;right:-40px}
+.apic{width:90px;height:90px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.3rem;color:#fff;position:relative;z-index:1;border:2px solid rgba(255,255,255,.35)}
+.avt{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);backdrop-filter:blur(12px);border-radius:100px;padding:7px 16px;font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid rgba(0,201,167,.25)}
+.avd{width:7px;height:7px;background:#22c55e;border-radius:50%;animation:blink 1.5s infinite}
+.ebd{position:absolute;right:-12px;top:50px;display:flex;flex-direction:column;gap:10px}
+.eb{background:var(--card2);border:1px solid var(--border2);border-radius:14px;padding:14px 16px;box-shadow:var(--sh);min-width:130px}
+.ev{font-family:var(--fd);font-size:1.6rem;font-weight:900;line-height:1;background:var(--pur-g);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.el{font-size:.68rem;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-top:3px}
+.at p{font-size:.97rem;color:var(--t2);line-height:1.8;margin-bottom:14px}
+.at strong{color:var(--pur2);font-weight:600}
+.ck{list-style:none;padding:0;margin-top:20px;display:flex;flex-direction:column;gap:10px}
+.ck li{display:flex;align-items:flex-start;gap:10px;font-size:.9rem;color:var(--t2)}
+.ck li::before{content:'✓';width:22px;height:22px;background:rgba(0,201,167,.15);color:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:900;flex-shrink:0;margin-top:1px;border:1px solid rgba(0,201,167,.2)}
+
+/* ── TESTIMONIALS ── */
+#depoimentos{padding:96px 0;background:var(--bg)}
+.tc3{overflow:hidden;margin-top:50px}
+.tt{display:flex;gap:20px;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.tsl{flex:0 0 calc((100% - 40px)/3);background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:28px;position:relative;overflow:hidden;transition:border-color .3s}
+.tsl:hover{border-color:var(--border2)}
+.tsl:nth-child(2n){background:linear-gradient(135deg,#1a1040,#2d1b5e);border-color:rgba(124,92,252,.2)}
+.tsl::before{content:'\201C';font-family:var(--fd);font-size:5rem;color:rgba(124,92,252,.1);position:absolute;top:-2px;left:14px;line-height:1}
+.tst{color:var(--gold);font-size:.82rem;margin-bottom:12px;letter-spacing:3px}
+.txt{font-size:.9rem;color:var(--t2);line-height:1.75;font-style:italic;margin-bottom:20px;padding-top:6px}
+.tsl:nth-child(2n) .txt{color:rgba(255,255,255,.75)}
+.tau{display:flex;align-items:center;gap:12px}
+.tav{width:42px;height:42px;border-radius:50%;background:var(--pur-g);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:.9rem;flex-shrink:0}
+.tnm{font-weight:700;font-size:.88rem;color:var(--t1)}
+.trl{font-size:.73rem;color:var(--t3)}
+
+/* ── PRICING ── */
+#preco{padding:96px 0;background:var(--bg2)}
+.prg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
+.prc{border-radius:var(--r);padding:32px 26px;position:relative;transition:transform .3s,box-shadow .3s;background:var(--card);border:1px solid var(--border)}
+.prc:hover{transform:translateY(-5px);box-shadow:var(--sh-l)}
+.prc.ft{background:linear-gradient(150deg,#1a1040,#2d1b5e,#1a0030);border-color:rgba(124,92,252,.4);box-shadow:0 16px 48px rgba(124,92,252,.25)}
+.prc.ft .ptl,.prc.ft .pv,.prc.ft .psb,.prc.ft .pfi{color:var(--t1)}
+.prc.ft .pfi{color:rgba(255,255,255,.8)}
+.prc.ft .pfi::before{background:rgba(0,201,167,.15);color:var(--teal);border-color:rgba(0,201,167,.2)}
+.ftg{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--coral),var(--gold));color:#1a0000;border-radius:100px;padding:5px 16px;font-size:.7rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;box-shadow:0 4px 12px rgba(255,107,107,.45)}
+.ptl{font-size:1.1rem;font-weight:700;color:var(--t1);margin-bottom:8px}
+.pv{font-family:var(--fd);font-size:2.5rem;font-weight:900;line-height:1;margin-bottom:4px;background:var(--pur-g);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.prc.ft .pv{background:var(--teal-g);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.pv span{font-size:1rem;font-weight:500}
+.psb{font-size:.8rem;color:var(--t3);margin-bottom:22px}
+.pfl{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;margin-bottom:26px}
+.pfi{font-size:.87rem;color:var(--t2);display:flex;align-items:flex-start;gap:10px}
+.pfi::before{content:'✓';width:20px;height:20px;background:rgba(124,92,252,.12);color:var(--pur2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:800;flex-shrink:0;margin-top:1px;border:1px solid rgba(124,92,252,.2)}
+.bpr{display:block;text-align:center;padding:12px;border-radius:100px;font-weight:700;font-size:.87rem;text-decoration:none;transition:all .2s}
+.bpo{border:1.5px solid rgba(124,92,252,.4);color:var(--pur2)}
+.bpo:hover{background:var(--pur-g);color:#fff;border-color:transparent}
+.bpg{background:var(--pur-g);color:#fff;box-shadow:0 4px 16px rgba(124,92,252,.4)}
+.bpg:hover{box-shadow:0 8px 24px rgba(124,92,252,.6);color:#fff}
+
+/* ── FAQ ── */
+#faq{padding:96px 0;background:var(--bg)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:50px}
+.fi2{border-bottom:1px solid var(--border)}
+.fq{width:100%;background:none;border:none;text-align:left;padding:18px 0;font-family:var(--ff);font-size:.95rem;font-weight:600;color:var(--t1);display:flex;justify-content:space-between;align-items:center;cursor:none;transition:color .2s;gap:14px}
+.fq:hover{color:var(--pur2)}
+.fic{width:26px;height:26px;background:rgba(124,92,252,.12);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--pur2);font-size:.7rem;flex-shrink:0;transition:transform .3s,background .2s}
+.fq.op .fic{transform:rotate(45deg);background:var(--pur-g);color:#fff}
+.fa{max-height:0;overflow:hidden;transition:max-height .35s,padding .35s;font-size:.9rem;color:var(--t3);line-height:1.7}
+.fa.op{max-height:220px;padding-bottom:18px}
+
+/* ── CTA ── */
+#cta{padding:96px 0;background:var(--bg2)}
+.cti{background:linear-gradient(135deg,#1a1040 0%,#2d1060 30%,#3d0a30 65%,#2a0808 100%);border-radius:24px;padding:72px 56px;text-align:center;position:relative;overflow:hidden;border:1px solid rgba(124,92,252,.2)}
+.cti::before{content:'';position:absolute;width:450px;height:450px;border-radius:50%;background:rgba(124,92,252,.08);top:-140px;right:-100px;pointer-events:none}
+.cti::after{content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,107,107,.06);bottom:-80px;left:-60px;pointer-events:none}
+.ctg{display:inline-block;background:rgba(124,92,252,.2);border:1px solid rgba(124,92,252,.3);color:var(--pur2);font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:6px 15px;border-radius:100px;margin-bottom:18px}
+.cth{font-family:var(--fd);font-size:clamp(2rem,4vw,3rem);font-weight:900;color:var(--t1);letter-spacing:-1px;margin-bottom:14px;position:relative;z-index:1}
+.ctp{color:var(--t3);font-size:1rem;max-width:440px;margin:0 auto 34px;position:relative;z-index:1}
+.ctbs{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.bw{background:var(--pur-g);color:#fff;font-weight:700;font-size:.9rem;padding:14px 28px;border-radius:100px;text-decoration:none;transition:transform .2s,box-shadow .2s;box-shadow:0 6px 20px rgba(124,92,252,.45)}
+.bw:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(124,92,252,.6);color:#fff}
+.bo2{background:transparent;color:var(--t1);font-weight:600;font-size:.9rem;padding:14px 28px;border-radius:100px;border:1.5px solid var(--border2);text-decoration:none;transition:border-color .2s;display:inline-flex;align-items:center;gap:8px}
+.bo2:hover{border-color:var(--teal);color:var(--teal)}
+
+/* ── CONTACT ── */
+#contato{padding:96px 0;background:var(--bg)}
+.cog{display:grid;grid-template-columns:1fr 1.2fr;gap:72px;margin-top:50px}
+.cif{display:flex;flex-direction:column;gap:14px}
+.cii{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;padding:16px;background:var(--card);border:1px solid var(--border);border-radius:13px;transition:border-color .2s,transform .2s}
+.cii:hover{border-color:var(--pur2);transform:translateX(4px)}
+.cic{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.cp{background:rgba(124,92,252,.15);color:var(--pur2)}
+.ct{background:rgba(0,201,167,.12);color:var(--teal)}
+.cb2{background:rgba(78,168,222,.12);color:var(--blue)}
+.ci2{background:rgba(255,107,107,.12);color:var(--coral)}
+.cil{font-size:.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--t3)}
+.civ{font-size:.9rem;font-weight:600;color:var(--t1)}
+.fca{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:36px}
+.lbl{font-size:.7rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--t3);display:block;margin-bottom:7px}
+.inp{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--rs);padding:12px 14px;font-family:var(--ff);font-size:.92rem;color:var(--t1);outline:none;transition:border-color .2s,background .2s;margin-bottom:18px}
+.inp:focus{border-color:var(--pur2);background:var(--card2)}
+.inp::placeholder{color:var(--t3)}
+textarea.inp{resize:vertical;min-height:115px}
+.rtb{background:rgba(0,201,167,.07);border:1px solid rgba(0,201,167,.15);border-radius:12px;padding:15px 16px;display:flex;align-items:flex-start;gap:12px}
+.rtbi{width:36px;height:36px;background:var(--teal-g);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--bg);flex-shrink:0;font-size:.85rem}
+.bsb{width:100%;background:var(--pur-g);color:#fff;font-family:var(--ff);font-weight:700;font-size:.95rem;padding:14px;border-radius:100px;border:none;cursor:none;transition:transform .2s,box-shadow .2s;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 20px rgba(124,92,252,.4)}
+.bsb:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(124,92,252,.55)}
+
+/* ── FOOTER ── */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 0 26px}
+.ftg2{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:48px}
+.fb2{font-family:var(--fd);font-size:1.45rem;font-weight:900;text-decoration:none;display:block;margin-bottom:12px;background:var(--pur-g);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.fp{font-size:.86rem;color:var(--t3);line-height:1.7;max-width:260px}
+.fh{font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--t3);margin-bottom:16px}
+.fls{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
+.fls a{color:var(--t3);font-size:.87rem;text-decoration:none;transition:color .2s}
+.fls a:hover{color:var(--pur2)}
+.fbt{border-top:1px solid var(--border);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.fcr{font-size:.78rem;color:var(--t3)}
+.soc{display:flex;gap:10px}
+.sl2{width:36px;height:36px;background:var(--card2);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--t3);font-size:.82rem;text-decoration:none;transition:all .2s;border:1px solid var(--border)}
+.sl2:hover{background:var(--pur-g);color:#fff;border-color:transparent}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hi,.ag,.pg,.sti,.cog,.fg,.ftg2{grid-template-columns:1fr;gap:44px}
+  .sg,.prg,.tg2{grid-template-columns:repeat(2,1fr)}
+  .hvis,.ebd,.hmet{display:none}
+}
+@media(max-width:768px){
+  .nl{display:none}.hbg{display:flex}
+  .sg,.prg{grid-template-columns:1fr}
+  .tg2{grid-template-columns:repeat(3,1fr)}
+  .sl,.tsl{flex:0 0 calc(100% - 24px)}
+  .cti{padding:44px 24px}
+  .fca{padding:24px}
+  .hi{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur-r"></div>
+<div id="prog"></div>
+<a href="#hero" id="bt"><i class="fas fa-arrow-up"></i></a>
+
+<div class="mm" id="mm">
+  <a href="#servicos" onclick="cm()">Serviços</a>
+  <a href="#projetos" onclick="cm()">Projetos</a>
+  <a href="#sobre" onclick="cm()">Sobre</a>
+  <a href="#preco" onclick="cm()">Preços</a>
+  <a href="#contato" onclick="cm()">Contato</a>
+</div>
+
+<nav id="nav">
+  <div class="ni">
+    <a href="#hero" class="logo">Ricardo.dev</a>
+    <div class="nl">
+      <a href="#servicos">Serviços</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#preco">Preços</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <a href="#contato" class="ncta">Solicitar Orçamento</a>
+    <div class="hbg" id="hbg" onclick="tm()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hmesh">
+    <div class="mc m1"></div><div class="mc m2"></div><div class="mc m3"></div>
+    <div class="hgrid"></div>
+  </div>
+  <div class="hi">
+    <div>
+      <div class="hey rv">Disponível para novos projetos</div>
+      <h1 class="hh1 rv">Sistemas web<br><span class="g1">que vendem</span><br><span class="g2">para você</span></h1>
+      <p class="hp rv">Desenvolvo sistemas sob medida para <strong>clínicas, lojas e pequenas empresas.</strong> Do briefing ao deploy — sem intermediários, sem enrolação.</p>
+      <div class="hbts rv">
+        <a href="#contato" class="bso"><i class="fas fa-paper-plane"></i> Solicitar Orçamento</a>
+        <a href="#projetos" class="bou"><i class="fas fa-eye"></i> Ver Projetos</a>
+      </div>
+      <div class="hmet rv">
+        <div><div class="mv" data-count="40">0</div><div class="ml">Projetos entregues</div></div>
+        <div><div class="mv" data-count="98">0</div><div class="ml">% satisfação</div></div>
+        <div><div class="mv" data-count="5">0</div><div class="ml">Anos experiência</div></div>
+      </div>
+    </div>
+    <div class="hvis rvr">
+      <div class="hcm">
+        <div class="hch">
+          <div class="hcav"><i class="fas fa-user-tie"></i></div>
+          <div class="hcn">Ricardo</div>
+          <div class="hcr">Desenvolvedor Web Full-Stack</div>
+          <div class="hcs">Disponível para projetos</div>
+        </div>
+        <div class="hcb">
+          <div class="skl"><span class="skn">Front-end</span><div class="skb"><div class="skf f1" data-w="92"></div></div><span class="skp">92%</span></div>
+          <div class="skl"><span class="skn">Back-end</span><div class="skb"><div class="skf f2" data-w="88"></div></div><span class="skp">88%</span></div>
+          <div class="skl"><span class="skn">Banco de Dados</span><div class="skb"><div class="skf f3" data-w="85"></div></div><span class="skp">85%</span></div>
+          <div class="skl"><span class="skn">UI / UX</span><div class="skb"><div class="skf f4" data-w="80"></div></div><span class="skp">80%</span></div>
+        </div>
+        <div class="hcf"><span class="htg">React</span><span class="htg">Node.js</span><span class="htg">PHP</span><span class="htg">MySQL</span></div>
+      </div>
+      <div class="fc fc1"><div class="fci" style="background:rgba(0,201,167,.15)"><i class="fas fa-check" style="color:var(--teal)"></i></div><div><div class="fcl">Projeto entregue!</div><div class="fcs">Clínica Saúde Plena</div></div></div>
+      <div class="fc fc2"><div class="fci" style="background:rgba(255,209,102,.12)"><i class="fas fa-star" style="color:var(--gold)"></i></div><div><div class="fcl">5.0 ★ Avaliação</div><div class="fcs">98% satisfação</div></div></div>
+      <div class="fc fc3"><div class="fci" style="background:rgba(124,92,252,.15)"><i class="fas fa-bolt" style="color:var(--pur2)"></i></div><div><div class="fcl">Deploy em dias</div><div class="fcs">Não em meses</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mqs">
+  <div class="mqt">
+    <div class="mqi">Sistemas Web <i class="fas fa-circle"></i></div>
+    <div class="mqi">Clínicas & Consultórios <i class="fas fa-circle"></i></div>
+    <div class="mqi">E-commerce <i class="fas fa-circle"></i></div>
+    <div class="mqi">Pequenas Empresas <i class="fas fa-circle"></i></div>
+    <div class="mqi">Agendamento Online <i class="fas fa-circle"></i></div>
+    <div class="mqi">Integrações API <i class="fas fa-circle"></i></div>
+    <div class="mqi">Landing Pages <i class="fas fa-circle"></i></div>
+    <div class="mqi">Suporte Mensal <i class="fas fa-circle"></i></div>
+    <div class="mqi">Sistemas Web <i class="fas fa-circle"></i></div>
+    <div class="mqi">Clínicas & Consultórios <i class="fas fa-circle"></i></div>
+    <div class="mqi">E-commerce <i class="fas fa-circle"></i></div>
+    <div class="mqi">Pequenas Empresas <i class="fas fa-circle"></i></div>
+    <div class="mqi">Agendamento Online <i class="fas fa-circle"></i></div>
+    <div class="mqi">Integrações API <i class="fas fa-circle"></i></div>
+    <div class="mqi">Landing Pages <i class="fas fa-circle"></i></div>
+    <div class="mqi">Suporte Mensal <i class="fas fa-circle"></i></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="servicos">
+  <div class="c">
+    <div class="rv"><span class="ey ey-p">O que eu faço</span><h2 class="h2">Soluções que resolvem<br>problemas reais</h2><p class="sub">Cada projeto é pensado do zero para o seu negócio. Sem templates genéricos.</p></div>
+    <div class="sg">
+      <div class="sc2 rv"><span class="sn2">01</span><div class="sico si1"><i class="fas fa-store"></i></div><div class="st">Pequenas Empresas</div><p class="sd">Controle clientes, estoque, vendas e relatórios em um só lugar. Substitua planilhas de vez.</p><div class="pills"><span class="pill">Gestão</span><span class="pill">Estoque</span><span class="pill">PDV</span></div></div>
+      <div class="sc2 rv"><span class="sn2">02</span><div class="sico si2"><i class="fas fa-hospital"></i></div><div class="st">Clínicas & Consultórios</div><p class="sd">Agendamento online, confirmação por WhatsApp, prontuário e controle financeiro. Menos no-show.</p><div class="pills"><span class="pill">Agenda</span><span class="pill">Prontuário</span><span class="pill">WhatsApp</span></div></div>
+      <div class="sc2 rv"><span class="sn2">03</span><div class="sico si3"><i class="fas fa-shopping-cart"></i></div><div class="st">E-commerce & Lojas</div><p class="sd">Loja virtual com Mercado Pago, painel de pedidos e estoque. Seu negócio vendendo 24h por dia.</p><div class="pills"><span class="pill">Loja Virtual</span><span class="pill">Pagamentos</span><span class="pill">Pedidos</span></div></div>
+      <div class="sc2 rv"><span class="sn2">04</span><div class="sico si4"><i class="fas fa-rocket"></i></div><div class="st">Landing Pages</div><p class="sd">Páginas de conversão rápidas para capturar leads. Integradas ao WhatsApp ou qualquer CRM.</p><div class="pills"><span class="pill">Conversão</span><span class="pill">Leads</span><span class="pill">SEO</span></div></div>
+      <div class="sc2 rv"><span class="sn2">05</span><div class="sico si5"><i class="fas fa-plug"></i></div><div class="st">Integrações & APIs</div><p class="sd">Conecte seu sistema ao WhatsApp Business, Correios, gateways de pagamento ou qualquer serviço.</p><div class="pills"><span class="pill">API</span><span class="pill">WhatsApp</span><span class="pill">Automação</span></div></div>
+      <div class="sc2 rv"><span class="sn2">06</span><div class="sico si6"><i class="fas fa-tools"></i></div><div class="st">Manutenção & Suporte</div><p class="sd">Planos mensais, hospedagem gerenciada, backup automático e suporte via WhatsApp. Sempre presente.</p><div class="pills"><span class="pill">Suporte</span><span class="pill">Hospedagem</span><span class="pill">Backup</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="dv"></div>
+
+<!-- PROCESS -->
+<section id="processo">
+  <div class="c">
+    <div class="rv"><span class="ey ey-t">Como funciona</span><h2 class="h2">Do briefing ao sistema<br>no ar — sem surpresas</h2></div>
+    <div class="pg">
+      <div class="pss">
+        <div class="psi rv"><div class="psn">01</div><div><div class="pst">Conversa gratuita</div><p class="psd">Entendo sua necessidade sem compromisso e sem custo.</p></div></div>
+        <div class="psi rv"><div class="psn">02</div><div><div class="pst">Proposta com valor fixo</div><p class="psd">Escopo, prazo e preço definidos antes de começar. Sem surpresas.</p></div></div>
+        <div class="psi rv"><div class="psn">03</div><div><div class="pst">Desenvolvimento com updates</div><p class="psd">Acompanhamento semanal e acesso ao ambiente de homologação.</p></div></div>
+        <div class="psi rv"><div class="psn">04</div><div><div class="pst">Entrega, treino e suporte</div><p class="psd">Sistema no ar, treinamento incluso e suporte pós-entrega garantido.</p></div></div>
+      </div>
+      <div class="rvr">
+        <div class="pvc">
+          <div class="pvbg">Consulta Gratuita</div>
+          <div class="pvh"><div class="pvav">R</div><div><div class="pvn">Ricardo</div><div class="pvd">Responde em minutos</div></div></div>
+          <div class="pvm">Preciso de um sistema de agendamento. Uso papel e caderno e estou perdendo pacientes... 😔</div>
+          <div class="pvme">Vou montar uma proposta com agendamento online + WhatsApp + painel. Envio ainda hoje?</div>
+          <div class="pvm">Sim! Quanto tempo leva e qual o valor?</div>
+          <div class="pva">✓ Proposta enviada — Prazo: 3 semanas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dv"></div>
+
+<!-- PROJECTS -->
+<section id="projetos">
+  <div class="c">
+    <div class="rv" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px">
+      <div><span class="ey ey-c">Portfólio</span><h2 class="h2">Projetos reais,<br>resultados reais</h2></div>
+      <p class="sub" style="margin:0">Sistemas que coloquei no ar para clientes de diferentes segmentos.</p>
+    </div>
+    <div class="sw rv">
+      <div class="st2" id="slT">
+        <div class="sl"><div class="slt tc"><div class="cw"><div class="cb"><div class="cd r"></div><div class="cd y"></div><div class="cd g"></div></div><div class="cc"><div style="display:flex;align-items:center;gap:6px"><div style="width:24px;height:24px;border-radius:50%;background:rgba(0,201,167,.3)"></div><div class="cl" style="width:55%;background:rgba(0,201,167,.25)"></div></div><div style="display:flex;gap:4px;margin-top:4px"><div style="flex:1;height:36px;border-radius:5px;background:rgba(0,201,167,.2)"></div><div style="flex:1;height:36px;border-radius:5px;background:rgba(0,201,167,.14)"></div><div style="flex:1;height:36px;border-radius:5px;background:rgba(0,201,167,.1)"></div></div><div style="height:16px;border-radius:100px;background:rgba(0,201,167,.3);margin-top:4px;width:40%"></div></div></div><div class="nb">🏥 Clínica</div></div><div class="slb"><div class="sln">Clínica Estética</div><div class="slt2">Sistema de Agendamento Online</div><p class="sld">Agenda com confirmação automática por WhatsApp, painel de pacientes e histórico de consultas.</p><div class="slst"><span class="stk">React</span><span class="stk">Node.js</span><span class="stk">PostgreSQL</span><span class="stk">WhatsApp</span></div></div></div>
+        <div class="sl"><div class="slt te"><div class="cw"><div class="cb"><div class="cd r"></div><div class="cd y"></div><div class="cd g"></div></div><div class="cc"><div style="display:flex;gap:4px"><div style="flex:1;height:46px;border-radius:5px;background:rgba(255,209,102,.2)"></div><div style="flex:1;height:46px;border-radius:5px;background:rgba(255,209,102,.15)"></div><div style="flex:1;height:46px;border-radius:5px;background:rgba(255,209,102,.1)"></div></div><div class="cl" style="width:78%;background:rgba(255,209,102,.2);margin-top:5px"></div><div style="height:16px;border-radius:100px;background:rgba(255,209,102,.3);margin-top:4px;width:36%"></div></div></div><div class="nb">🛍 E-commerce</div></div><div class="slb"><div class="sln">Loja de Moda</div><div class="slt2">Loja Virtual + Painel Admin</div><p class="sld">Loja com carrinho, checkout, Mercado Pago e painel de gestão de pedidos e estoque em tempo real.</p><div class="slst"><span class="stk">Next.js</span><span class="stk">Prisma</span><span class="stk">Mercado Pago</span><span class="stk">MySQL</span></div></div></div>
+        <div class="sl"><div class="slt tg"><div class="cw"><div class="cb"><div class="cd r"></div><div class="cd y"></div><div class="cd g"></div></div><div class="cc"><div style="display:flex;gap:4px"><div style="flex:2;height:28px;border-radius:5px;background:rgba(124,92,252,.25)"></div><div style="flex:1;height:28px;border-radius:5px;background:rgba(124,92,252,.15)"></div></div><div class="cl" style="width:90%;background:rgba(124,92,252,.2);margin-top:5px"></div><div class="cl" style="width:65%;background:rgba(124,92,252,.14);margin-top:3px"></div><div style="height:24px;border-radius:5px;background:rgba(124,92,252,.12);margin-top:4px"></div></div></div><div class="nb">🏢 Empresa</div></div><div class="slb"><div class="sln">Distribuidora</div><div class="slt2">Sistema de Gestão Comercial</div><p class="sld">Controle de clientes, produtos e vendas. Dashboard com indicadores e relatórios automáticos.</p><div class="slst"><span class="stk">Vue.js</span><span class="stk">Laravel</span><span class="stk">MySQL</span><span class="stk">Chart.js</span></div></div></div>
+        <div class="sl"><div class="slt tl2"><div class="cw"><div class="cb"><div class="cd r"></div><div class="cd y"></div><div class="cd g"></div></div><div class="cc"><div class="cl" style="width:62%;height:12px;background:rgba(255,107,107,.25);border-radius:6px"></div><div class="cl" style="width:48%;background:rgba(255,107,107,.18);margin-top:5px"></div><div style="height:18px;border-radius:100px;background:rgba(255,107,107,.28);margin-top:6px;width:36%"></div><div style="height:24px;border-radius:5px;background:rgba(255,107,107,.1);margin-top:5px"></div></div></div><div class="nb">🚀 Landing</div></div><div class="slb"><div class="sln">Consultório Odonto</div><div class="slt2">Landing Page de Alta Conversão</div><p class="sld">Página para captação de pacientes com formulário direto no WhatsApp e galeria de resultados.</p><div class="slst"><span class="stk">HTML5</span><span class="stk">CSS3</span><span class="stk">JavaScript</span><span class="stk">WhatsApp</span></div></div></div>
+        <div class="sl"><div class="slt ta"><div class="cw"><div class="cb"><div class="cd r"></div><div class="cd y"></div><div class="cd g"></div></div><div class="cc"><div style="display:flex;align-items:center;gap:5px"><div style="width:7px;height:7px;border-radius:50%;background:rgba(0,201,167,.5)"></div><div class="cl" style="flex:1;background:rgba(0,201,167,.25)"></div></div><div class="cl" style="width:82%;background:rgba(0,201,167,.18);margin-top:5px;height:8px"></div><div class="cl" style="width:62%;background:rgba(0,201,167,.13);margin-top:4px;height:8px"></div><div style="background:rgba(0,201,167,.15);border-radius:4px;height:24px;margin-top:6px"></div></div></div><div class="nb">⚡ API</div></div><div class="slb"><div class="sln">Farmácia</div><div class="slt2">WhatsApp + Estoque Integrado</div><p class="sld">Bot de atendimento no WhatsApp integrado ao estoque. Cliente consulta e faz pedido pelo chat.</p><div class="slst"><span class="stk">Node.js</span><span class="stk">WhatsApp API</span><span class="stk">Redis</span><span class="stk">MySQL</span></div></div></div>
+        <div class="sl"><div class="slt ts"><div class="cw"><div class="cb"><div class="cd r"></div><div class="cd y"></div><div class="cd g"></div></div><div class="cc"><div style="display:flex;gap:4px"><div style="flex:1;height:36px;border-radius:5px;background:rgba(240,98,146,.18)"></div><div style="flex:1;height:36px;border-radius:5px;background:rgba(240,98,146,.12)"></div></div><div class="cl" style="width:80%;background:rgba(240,98,146,.18);margin-top:5px"></div><div class="cl" style="width:55%;background:rgba(240,98,146,.12);margin-top:4px"></div><div style="height:16px;border-radius:100px;background:rgba(240,98,146,.2);margin-top:5px;width:30%"></div></div></div><div class="nb">🎓 Portal</div></div><div class="slb"><div class="sln">Escola de Idiomas</div><div class="slt2">Portal do Aluno + Admin</div><p class="sld">Área do aluno com frequência, emissão de certificados e painel administrativo completo.</p><div class="slst"><span class="stk">React</span><span class="stk">Express</span><span class="stk">PostgreSQL</span><span class="stk">PDF</span></div></div></div>
+      </div>
+    </div>
+    <div class="sc3 rv">
+      <button class="scb" id="sP"><i class="fas fa-arrow-left"></i></button>
+      <div class="scd" id="sDots"></div>
+      <button class="scb" id="sN"><i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<div class="dv"></div>
+
+<!-- STACK -->
+<section id="stack">
+  <div class="c">
+    <div class="sti">
+      <div class="rvl">
+        <span class="ey ey-p">Tecnologias</span>
+        <h2 class="h2">Ferramentas modernas para resultados sólidos</h2>
+        <p class="sub">Trabalho com tecnologias amplamente adotadas, garantindo sistemas rápidos, seguros e fáceis de manter.</p>
+        <div style="margin-top:26px"><a href="#contato" class="bso"><i class="fas fa-comments"></i> Vamos conversar</a></div>
+      </div>
+      <div class="rvr">
+        <div class="tg2">
+          <div class="tc2"><i class="fab fa-react" style="color:#61dafb"></i><span>React</span></div>
+          <div class="tc2"><i class="fab fa-js-square" style="color:#f7df1e"></i><span>JS</span></div>
+          <div class="tc2"><i class="fab fa-node-js" style="color:#68c063"></i><span>Node</span></div>
+          <div class="tc2"><i class="fab fa-php" style="color:#a67ae2"></i><span>PHP</span></div>
+          <div class="tc2"><i class="fab fa-python" style="color:#7ab8f5"></i><span>Python</span></div>
+          <div class="tc2"><i class="fas fa-database" style="color:#56cfb2"></i><span>MySQL</span></div>
+          <div class="tc2"><i class="fas fa-server" style="color:#aac8f0"></i><span>Postgres</span></div>
+          <div class="tc2"><i class="fab fa-git-alt" style="color:#f87171"></i><span>Git</span></div>
+          <div class="tc2"><i class="fab fa-docker" style="color:#7dd3fc"></i><span>Docker</span></div>
+          <div class="tc2"><i class="fab fa-html5" style="color:#fb923c"></i><span>HTML5</span></div>
+          <div class="tc2"><i class="fab fa-css3-alt" style="color:#60a5fa"></i><span>CSS3</span></div>
+          <div class="tc2"><i class="fas fa-cloud" style="color:var(--teal)"></i><span>Cloud</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dv"></div>
+
+<!-- ABOUT -->
+<section id="sobre">
+  <div class="c">
+    <div class="ag">
+      <div class="apw rvl">
+        <div class="apf">
+          <div class="apic"><i class="fas fa-user-tie"></i></div>
+          <div class="avt"><div class="avd"></div>Disponível para projetos</div>
+        </div>
+        <div class="ebd">
+          <div class="eb"><div class="ev">5+</div><div class="el">Anos de exp.</div></div>
+          <div class="eb"><div class="ev">40+</div><div class="el">Projetos</div></div>
+          <div class="eb"><div class="ev">98%</div><div class="el">Satisfação</div></div>
+        </div>
+      </div>
+      <div class="at rvr">
+        <span class="ey ey-p">Sobre mim</span>
+        <h2 class="h2">Desenvolvedor focado em resultado, não só em código</h2>
+        <p style="margin-top:18px">Sou <strong>Ricardo</strong>, desenvolvedor web formado em Sistemas de Informação. Não sou apenas programador — entendo de negócio, de processo e de como a tecnologia pode <strong>realmente mudar o dia a dia</strong> de uma empresa.</p>
+        <p>Já trabalhei com clínicas que perdiam pacientes por desorganização, lojas que vendiam pelo WhatsApp sem controle e empresas que rodavam tudo em planilha. <strong>Transformei esses problemas em sistemas que funcionam.</strong></p>
+        <p>Você fala comigo — não com um time de suporte anônimo. Do primeiro contato ao sistema no ar.</p>
+        <ul class="ck">
+          <li>Formação em Sistemas de Informação</li>
+          <li>Atendimento direto, sem intermediários</li>
+          <li>Proposta com escopo e prazo fixos</li>
+          <li>Suporte pós-entrega incluso em todos os projetos</li>
+          <li>Código organizado, documentado e escalável</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dv"></div>
+
+<!-- TESTIMONIALS -->
+<section id="depoimentos">
+  <div class="c">
+    <div class="rv" style="text-align:center;margin-bottom:50px">
+      <span class="ey ey-b">Depoimentos</span>
+      <h2 class="h2">O que dizem os clientes</h2>
+      <p class="sub" style="margin:12px auto 0;text-align:center">Resultados reais, contados por quem contratou.</p>
+    </div>
+    <div class="tc3 rv">
+      <div class="tt" id="tT">
+        <div class="tsl"><div class="tst">★★★★★</div><p class="txt">"O sistema de agendamento transformou nossa clínica. Antes perdíamos consultas por desorganização. Agora os pacientes agendam online e recebem lembrete automático. Incrível!"</p><div class="tau"><div class="tav">DM</div><div><div class="tnm">Dra. Marina</div><div class="trl">Proprietária — Clínica Estética</div></div></div></div>
+        <div class="tsl"><div class="tst">★★★★★</div><p class="txt">"Minha loja agora funciona 24 horas. O painel é simples, os pedidos chegam organizados e o checkout é rápido. As vendas aumentaram 35% no primeiro mês após o lançamento."</p><div class="tau"><div class="tav">FS</div><div><div class="tnm">Felipe S.</div><div class="trl">Dono — Loja de Roupas Online</div></div></div></div>
+        <div class="tsl"><div class="tst">★★★★★</div><p class="txt">"Precisava sair das planilhas mas tinha medo da complexidade. O Ricardo entendeu exatamente o que eu precisava e entregou um sistema fácil e completo. Recomendo sem hesitar."</p><div class="tau"><div class="tav">CA</div><div><div class="tnm">Carlos A.</div><div class="trl">Sócio — Distribuidora Regional</div></div></div></div>
+        <div class="tsl"><div class="tst">★★★★★</div><p class="txt">"A landing page ficou incrível e na segunda semana triplicamos os pedidos de orçamento pelo WhatsApp. Entrega rápida, design bonito e resultado real. Valeu cada centavo!"</p><div class="tau"><div class="tav">JP</div><div><div class="tnm">João P.</div><div class="trl">Dentista — Consultório Próprio</div></div></div></div>
+        <div class="tsl"><div class="tst">★★★★★</div><p class="txt">"O suporte é excelente. Qualquer dúvida ou ajuste, o Ricardo responde rápido e resolve. Não é aquele dev que some depois que entrega. Vale cada centavo investido."</p><div class="tau"><div class="tav">AL</div><div><div class="tnm">Ana L.</div><div class="trl">Diretora — Escola de Idiomas</div></div></div></div>
+      </div>
+    </div>
+    <div class="sc3 rv" style="margin-top:28px">
+      <button class="scb" id="tP"><i class="fas fa-arrow-left"></i></button>
+      <div class="scd" id="tDts"></div>
+      <button class="scb" id="tN"><i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<div class="dv"></div>
+
+<!-- PRICING -->
+<section id="preco">
+  <div class="c">
+    <div class="rv" style="text-align:center;margin-bottom:50px">
+      <span class="ey ey-g">Investimento</span>
+      <h2 class="h2">Transparência total<br>desde o início</h2>
+      <p class="sub" style="margin:12px auto 0;text-align:center">Valores de referência. Cada projeto é orçado de forma personalizada após a conversa inicial.</p>
+    </div>
+    <div class="prg">
+      <div class="prc rv"><div class="ptl">Starter</div><div class="pv"><span>A partir de </span>R$ 800</div><p class="psb">Projetos simples e landing pages</p><ul class="pfl"><li class="pfi">Landing page de conversão</li><li class="pfi">Formulário WhatsApp / e-mail</li><li class="pfi">SEO básico incluso</li><li class="pfi">Entrega em até 7 dias</li><li class="pfi">30 dias de suporte</li></ul><a href="#contato" class="bpr bpo">Solicitar Orçamento</a></div>
+      <div class="prc ft rv"><div class="ftg">Mais Popular</div><div class="ptl">Pro</div><div class="pv"><span>A partir de </span>R$ 2.500</div><p class="psb">Sistemas completos para pequenas empresas</p><ul class="pfl"><li class="pfi">Sistema web personalizado</li><li class="pfi">Painel administrativo completo</li><li class="pfi">Banco de dados + backend</li><li class="pfi">Integrações (WhatsApp, Pix)</li><li class="pfi">60 dias de suporte</li><li class="pfi">Hospedagem configurada</li></ul><a href="#contato" class="bpr bpg">Solicitar Orçamento</a></div>
+      <div class="prc rv"><div class="ptl">Premium</div><div class="pv"><span>A partir de </span>R$ 6.000</div><p class="psb">E-commerce e sistemas complexos</p><ul class="pfl"><li class="pfi">Loja virtual completa</li><li class="pfi">Múltiplas integrações de pagamento</li><li class="pfi">Dashboard com analytics</li><li class="pfi">90 dias de suporte prioritário</li><li class="pfi">Documentação completa</li></ul><a href="#contato" class="bpr bpo">Solicitar Orçamento</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="dv"></div>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="c">
+    <div class="rv" style="text-align:center;margin-bottom:16px"><span class="ey ey-t">Dúvidas</span><h2 class="h2">Perguntas frequentes</h2></div>
+    <div class="fg">
+      <div>
+        <div class="fi2 rv"><button class="fq">Quanto tempo leva para desenvolver? <span class="fic"><i class="fas fa-plus"></i></span></button><div class="fa">Projetos simples ficam prontos em 1 a 2 semanas. Sistemas completos de 1 a 3 meses. Prazo definido antes de começar e cumprido.</div></div>
+        <div class="fi2 rv"><button class="fq">Posso acompanhar o andamento? <span class="fic"><i class="fas fa-plus"></i></span></button><div class="fa">Sim! Updates semanais e acesso ao ambiente de homologação para validar antes da entrega final. Total transparência.</div></div>
+        <div class="fi2 rv"><button class="fq">Você cuida da hospedagem? <span class="fic"><i class="fas fa-plus"></i></span></button><div class="fa">Sim. Configuro servidor, domínio, SSL e backup automático. Tudo incluso nos planos de manutenção mensal.</div></div>
+      </div>
+      <div>
+        <div class="fi2 rv"><button class="fq">E se precisar de ajustes depois? <span class="fic"><i class="fas fa-plus"></i></span></button><div class="fa">Suporte pós-entrega incluso e planos mensais disponíveis. Pequenos ajustes atendidos com prioridade. Nunca fica sem suporte.</div></div>
+        <div class="fi2 rv"><button class="fq">Você trabalha com contrato? <span class="fic"><i class="fas fa-plus"></i></span></button><div class="fa">Sempre. Escopo, prazo e valor definidos em contrato antes de começar. O que foi combinado é o que você paga.</div></div>
+        <div class="fi2 rv"><button class="fq">Qual a forma de pagamento? <span class="fic"><i class="fas fa-plus"></i></span></button><div class="fa">50% no início e 50% na entrega. Aceito Pix, boleto ou cartão. Projetos grandes podem ser parcelados em até 3x.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="c">
+    <div class="cti rv">
+      <div class="ctg">Vamos começar?</div>
+      <h2 class="cth">Seu sistema pode estar<br>no ar em semanas</h2>
+      <p class="ctp">A consulta inicial é gratuita e sem compromisso. Me conta o problema — eu mostro a solução.</p>
+      <div class="ctbs">
+        <a href="#contato" class="bw">Solicitar Orçamento Grátis</a>
+        <a href="https://wa.me/5541987362860" target="_blank" class="bo2"><i class="fab fa-whatsapp"></i> Falar no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contato">
+  <div class="c">
+    <div class="rv" style="text-align:center">
+      <span class="ey ey-p">Contato</span>
+      <h2 class="h2">Vamos conversar sobre<br>o seu projeto</h2>
+      <p class="sub" style="margin:12px auto 0;text-align:center">Preencha o formulário — a mensagem vai direto para o meu WhatsApp. Respondo em até 2 horas.</p>
+    </div>
+    <div class="cog">
+      <div class="cif rvl">
+        <a href="mailto:contato@ricardo.dev" class="cii"><div class="cic cp"><i class="fas fa-envelope"></i></div><div><div class="cil">E-mail</div><div class="civ">contato@ricardo.dev</div></div></a>
+        <a href="https://wa.me/5541987362860" target="_blank" class="cii"><div class="cic ct"><i class="fab fa-whatsapp"></i></div><div><div class="cil">WhatsApp</div><div class="civ">+55 (41) 98736-2860</div></div></a>
+        <a href="https://linkedin.com" target="_blank" class="cii"><div class="cic cb2"><i class="fab fa-linkedin"></i></div><div><div class="cil">LinkedIn</div><div class="civ">linkedin.com/in/ricardodev</div></div></a>
+        <a href="https://github.com" target="_blank" class="cii"><div class="cic ci2"><i class="fab fa-github"></i></div><div><div class="cil">GitHub</div><div class="civ">github.com/ricardodev</div></div></a>
+        <div class="rtb">
+          <div class="rtbi"><i class="fas fa-clock"></i></div>
+          <div><div style="font-weight:700;font-size:.88rem;color:var(--t1)">Tempo de resposta</div><div style="font-size:.82rem;color:var(--t3);margin-top:2px">Geralmente respondo em menos de 2 horas em dias úteis</div></div>
+        </div>
+      </div>
+      <div class="rvr">
+        <div class="fca">
+          <div style="margin-bottom:18px"><label class="lbl">Nome completo</label><input id="f-nome" type="text" class="inp" placeholder="Seu nome"/></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div><label class="lbl">E-mail</label><input id="f-email" type="email" class="inp" placeholder="seu@email.com"/></div>
+            <div><label class="lbl">WhatsApp</label><input id="f-fone" type="tel" class="inp" placeholder="(XX) XXXXX-XXXX"/></div>
+          </div>
+          <div style="margin-bottom:18px"><label class="lbl">Tipo de projeto</label><select id="f-tipo" class="inp" style="appearance:none;cursor:none"><option value="" disabled selected>Selecione o segmento</option><option>Clínica / Consultório</option><option>Pequena Empresa</option><option>E-commerce / Loja</option><option>Landing Page</option><option>Integração / API</option><option>Outro</option></select></div>
+          <div><label class="lbl">Descreva seu projeto</label><textarea id="f-msg" class="inp" placeholder="Conte brevemente o que você precisa..."></textarea></div>
+          <button class="bsb" onclick="enviarWA()">Enviar via WhatsApp <i class="fab fa-whatsapp"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="c">
+    <div class="ftg2">
+      <div><a href="#hero" class="fb2">Ricardo.dev</a><p class="fp">Sistemas web sob medida para clínicas, e-commerces e pequenas empresas. Do briefing ao deploy.</p></div>
+      <div><div class="fh">Serviços</div><ul class="fls"><li><a href="#servicos">Pequenas Empresas</a></li><li><a href="#servicos">Clínicas</a></li><li><a href="#servicos">E-commerce</a></li><li><a href="#servicos">Landing Pages</a></li></ul></div>
+      <div><div class="fh">Navegação</div><ul class="fls"><li><a href="#projetos">Projetos</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#preco">Preços</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><div class="fh">Contato</div><ul class="fls"><li><a href="mailto:contato@ricardo.dev">E-mail</a></li><li><a href="https://wa.me/5541987362860" target="_blank">WhatsApp</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">GitHub</a></li></ul></div>
+    </div>
+    <div class="fbt">
+      <p class="fcr">© 2025 Ricardo.dev — Todos os direitos reservados</p>
+      <div class="soc"><a href="#" class="sl2"><i class="fab fa-linkedin-in"></i></a><a href="#" class="sl2"><i class="fab fa-github"></i></a><a href="https://wa.me/5541987362860" target="_blank" class="sl2"><i class="fab fa-whatsapp"></i></a><a href="#" class="sl2"><i class="fab fa-instagram"></i></a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── WHATSAPP FORM
+function enviarWA(){
+  const nome = document.getElementById('f-nome').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const fone = document.getElementById('f-fone').value.trim();
+  const tipo = document.getElementById('f-tipo').value;
+  const msg = document.getElementById('f-msg').value.trim();
+  if(!nome){alert('Por favor, informe seu nome.');document.getElementById('f-nome').focus();return}
+  if(!tipo){alert('Por favor, selecione o tipo de projeto.');document.getElementById('f-tipo').focus();return}
+  if(!msg){alert('Por favor, descreva seu projeto.');document.getElementById('f-msg').focus();return}
+  const texto =
+    `*Olá Ricardo! Vim pelo seu portfólio* 👋\n\n` +
+    `*Nome:* ${nome}\n` +
+    (email ? `*E-mail:* ${email}\n` : '') +
+    (fone  ? `*Telefone:* ${fone}\n`  : '') +
+    `*Tipo de projeto:* ${tipo}\n\n` +
+    `*Descrição:*\n${msg}`;
+  window.open(`https://wa.me/5541987362860?text=${encodeURIComponent(texto)}`, '_blank');
+}
+
+// ── CURSOR
+const cur=document.getElementById('cur'),crR=document.getElementById('cur-r');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';crR.style.left=e.clientX+'px';crR.style.top=e.clientY+'px'});
+document.querySelectorAll('a,button,.sc2,.sl,.tc2,.cii,.prc').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+});
+
+// ── NAV + PROGRESS + BT
+const nav=document.getElementById('nav'),bt=document.getElementById('bt'),pr=document.getElementById('prog');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('sc',scrollY>40);
+  bt.classList.toggle('show',scrollY>400);
+  pr.style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%';
+});
+
+// ── MOBILE
+function tm(){document.getElementById('mm').classList.toggle('op')}
+function cm(){document.getElementById('mm').classList.remove('op')}
+
+// ── REVEAL
+const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*70);obs.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.rv,.rvl,.rvr').forEach(el=>obs.observe(el));
+
+// ── SKILL BARS
+new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.skf').forEach(f=>f.style.width=f.dataset.w+'%')}})},{threshold:.3}).observe(document.querySelector('.hcm')||document.body);
+
+// ── COUNTERS
+new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-count]').forEach(el=>{const t=+el.dataset.count,sf=t===98?'%':'+';let c=0;const step=t/40;const iv=setInterval(()=>{c=Math.min(c+step,t);el.textContent=Math.floor(c)+sf;if(c>=t)clearInterval(iv)},30)})}})},{threshold:.5}).observe(document.querySelector('.hmet')||document.body);
+
+// ── PROJECTS SLIDER
+(function(){
+  const tr=document.getElementById('slT'),dts=document.getElementById('sDots');
+  const slides=[...tr.querySelectorAll('.sl')];
+  let cur=0;
+  function vis(){return window.innerWidth<=768?1:3}
+  function max(){return Math.max(0,slides.length-vis())}
+  function render(){
+    const w=tr.parentElement.clientWidth,v=vis(),g=24,sw=(w-(v-1)*g)/v;
+    slides.forEach(s=>{s.style.flex=`0 0 ${sw}px`});
+    tr.style.transform=`translateX(-${cur*(sw+g)}px)`;
+    dts.querySelectorAll('.sdot').forEach((d,i)=>d.classList.toggle('ac',i===cur));
+  }
+  for(let i=0;i<=max();i++){const d=document.createElement('div');d.className='sdot'+(i===0?' ac':'');d.addEventListener('click',()=>{cur=i;render()});dts.appendChild(d)}
+  document.getElementById('sP').addEventListener('click',()=>{cur=Math.max(0,cur-1);render()});
+  document.getElementById('sN').addEventListener('click',()=>{cur=Math.min(max(),cur+1);render()});
+  window.addEventListener('resize',()=>{cur=Math.min(cur,max());render()});
+  render();
+})();
+
+// ── TESTIMONIALS CAROUSEL
+(function(){
+  const tr=document.getElementById('tT'),dts=document.getElementById('tDts');
+  const slides=[...tr.querySelectorAll('.tsl')];
+  let cur=0;
+  function vis(){return window.innerWidth<=768?1:3}
+  function max(){return Math.max(0,slides.length-vis())}
+  function render(){
+    const w=tr.parentElement.clientWidth,v=vis(),g=20,sw=(w-(v-1)*g)/v;
+    slides.forEach(s=>{s.style.flex=`0 0 ${sw}px`});
+    tr.style.transform=`translateX(-${cur*(sw+g)}px)`;
+    dts.querySelectorAll('.sdot').forEach((d,i)=>d.classList.toggle('ac',i===cur));
+  }
+  for(let i=0;i<=max();i++){const d=document.createElement('div');d.className='sdot'+(i===0?' ac':'');d.addEventListener('click',()=>{cur=i;render()});dts.appendChild(d)}
+  document.getElementById('tP').addEventListener('click',()=>{cur=Math.max(0,cur-1);render()});
+  document.getElementById('tN').addEventListener('click',()=>{cur=Math.min(max(),cur+1);render()});
+  setInterval(()=>{cur=cur>=max()?0:cur+1;render()},5000);
+  window.addEventListener('resize',()=>{cur=Math.min(cur,max());render()});
+  render();
+})();
+
+// ── FAQ
+document.querySelectorAll('.fq').forEach(b=>{b.addEventListener('click',()=>{const a=b.nextElementSibling,o=a.classList.contains('op');document.querySelectorAll('.fa').forEach(x=>x.classList.remove('op'));document.querySelectorAll('.fq').forEach(x=>x.classList.remove('op'));if(!o){a.classList.add('op');b.classList.add('op')}})});
+</script>
+</body>
+</html>
